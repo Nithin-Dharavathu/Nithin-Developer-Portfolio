@@ -1,4 +1,5 @@
 """Script to generate a pristine, professional, ATS-friendly PDF resume
+
 from Nithin's official AI Engineer resume document.
 """
 from reportlab.lib.pagesizes import letter
@@ -9,6 +10,7 @@ from reportlab.platypus import (
 )
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER, TA_RIGHT
+
 
 def generate_pdf(output_path: str):
     doc = SimpleDocTemplate(
@@ -41,7 +43,7 @@ def generate_pdf(output_path: str):
         fontSize=10.5,
         leading=14,
         alignment=TA_CENTER,
-        textColor=colors.HexColor('#ea580c'), # Vibrant Coral/Orange accent
+        textColor=colors.HexColor('#ea580c'),  # Vibrant Coral/Orange accent
         spaceAfter=3
     )
 
@@ -120,12 +122,12 @@ def generate_pdf(output_path: str):
 
     # Header
     story.append(Paragraph("NITHIN DHARAVATHU", name_style))
-    story.append(Paragraph("Agentic AI Engineer | Python, FastAPI, LLMs &amp; RAG", tagline_style))
+    story.append(Paragraph("AI Engineer | Python, FastAPI, LLMs &amp; RAG", tagline_style))
 
     contact_line = (
         "Hyderabad, India &bull; +91 6304801278 &bull; "
         "<a href='mailto:nithindharavath01@gmail.com' color='#0284c7'>nithindharavath01@gmail.com</a> &bull; "
-        "<a href='https://linkedin.com/in/nithin-dharavathu' color='#0284c7'>LinkedIn</a> &bull; "
+        "<a href='https://www.linkedin.com/in/nithin-dharavathu' color='#0284c7'>LinkedIn</a> &bull; "
         "<a href='https://github.com/Nithin-dharavath' color='#0284c7'>GitHub</a> &bull; "
         "<a href='https://portfolio-website-phi-three-52.vercel.app' color='#0284c7'>Portfolio</a>"
     )
@@ -136,11 +138,11 @@ def generate_pdf(output_path: str):
     # Professional Summary
     story.append(Paragraph("PROFESSIONAL SUMMARY", section_heading))
     summary_text = (
-        "AI &amp; ML graduate and Python backend developer (FastAPI, Flask) building Agentic AI applications with "
-        "LLMs, RAG pipelines, semantic search, and LangChain/LangGraph agents. Built an end-to-end AI-powered incident "
-        "management platform with vector search (Qdrant), tool-calling agents, and Dockerized CI/CD, and integrated ML "
-        "models into production-style REST APIs during Microsoft and EY internships. Seeking an Agentic AI Engineer role "
-        "to build intelligent, production-ready AI applications."
+        "AI &amp; ML graduate and Python Backend Developer building production-oriented Generative AI applications with "
+        "FastAPI, LLMs, RAG, semantic search, and LangGraph agents. Built an AI-powered incident-management platform "
+        "with Qdrant-based retrieval, tool-calling agents, human-in-the-loop review, Dockerized CI/CD, and Grafana "
+        "observability. Experienced in integrating ML models into REST APIs through Microsoft and EY internships. "
+        "Seeking a Generative AI Engineer role to build reliable, scalable, and production-ready LLM systems."
     )
     story.append(Paragraph(summary_text, body_style))
     story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#e2e8f0'), spaceBefore=4, spaceAfter=4))
@@ -148,13 +150,14 @@ def generate_pdf(output_path: str):
     # Technical Skills
     story.append(Paragraph("TECHNICAL SKILLS", section_heading))
     skills = [
-        ("Agentic AI:", "LLM APIs (OpenAI-compatible, Ollama), RAG, Semantic Search, Qdrant, HuggingFace Embeddings, AI Agents, Prompt Engineering, Tool Calling, HITL, MCP."),
-        ("AI Frameworks:", "LangChain, LangGraph, HuggingFace, ML fundamentals."),
-        ("Backend & APIs:", "Python, FastAPI, REST APIs, Pydantic, SQLAlchemy, JWT/OAuth2, RBAC."),
+        ("Agentic AI:", "LLM Integration, RAG, Semantic Search, Tool Calling, Prompt Engineering, Human-in-the-Loop, MCP."),
+        ("AI Frameworks:", "LangChain, LangGraph, LangSmith, HuggingFace, Scikit-learn, XGBoost, ML fundamentals."),
+        ("Testing:", "Playwright Automation, STLC, Regression Testing, Boundary Analysis, Pytest, API Testing."),
+        ("Tools & Practices:", "Git, GitHub, Grafana, n8n, Debugging &amp; Performance Optimization."),
+        ("Backend & APIs:", "Python, FastAPI, REST APIs, Pydantic, SQLAlchemy, JWT."),
+        ("Cloud & DevOps:", "AWS S3, Docker, GitHub Actions (CI/CD), Vercel."),
         ("Databases:", "PostgreSQL, MySQL, SQLite, Qdrant (Vector DB)."),
-        ("Cloud & DevOps:", "AWS (EC2, S3), Docker, GitHub Actions (CI/CD), Railway, Vercel."),
-        ("Tools & Practices:", "Git, GitHub, Pytest, n8n, SDLC, Debugging &amp; Performance Optimization."),
-        ("Languages:", "Python, JavaScript, SQL.")
+        ("Languages:", "Python, JavaScript."),
     ]
     for label, desc in skills:
         line = f"<b>{label}</b> {desc}"
@@ -169,24 +172,22 @@ def generate_pdf(output_path: str):
         [Paragraph("AI-Powered Incident &amp; Management Support System", item_title_left),
          Paragraph("Personal Project", item_title_right)]
     ], colWidths=[5.2 * inch, 2.3 * inch])
-    t1.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('BOTTOMPADDING', (0,0), (-1,-1), 0), ('TOPPADDING', (0,0), (-1,-1), 0)]))
+    t1.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('BOTTOMPADDING', (0, 0), (-1, -1), 0), ('TOPPADDING', (0, 0), (-1, -1), 0)]))
     story.append(t1)
-    story.append(Paragraph("Python, FastAPI, PostgreSQL, LangChain, LangGraph, Qdrant, HuggingFace", item_subtitle))
-    story.append(Paragraph("&bull; Designed and built a backend AI platform to report, track, and resolve IT incidents, with LLM-powered classification of category, severity, priority, and assigned team, plus AI-generated incident summaries.", bullet_style))
-    story.append(Paragraph("&bull; Developed a LangGraph support agent with tool calling and human-in-the-loop review, with AI root-cause analysis.", bullet_style))
-    story.append(Paragraph("&bull; Containerized with Docker, automated testing and deployment through GitHub Actions CI/CD, with Pytest coverage.", bullet_style))
+    story.append(Paragraph("&bull; Built a RAG-based incident-management API using FastAPI, LangChain, LangGraph, and Qdrant; implemented semantic retrieval, tool-calling agents, and human-in-the-loop approval for high-risk incident actions.", bullet_style))
+    story.append(Paragraph("&bull; Automated incident classification and root-cause analysis with LLM-powered workflows, reducing manual triage effort and generating structured incident summaries.", bullet_style))
+    story.append(Paragraph("&bull; Containerized Automated incident classification and root-cause analysis with LLM-powered workflows, reducing manual triage effort and generating structured incident summaries.", bullet_style))
     story.append(Spacer(1, 3))
 
     # Project 2
     t2 = Table([
-        [Paragraph("Online Voting System", item_title_left),
+        [Paragraph("Tool-Argumented LangGraph Assistant", item_title_left),
          Paragraph("Personal Project", item_title_right)]
     ], colWidths=[5.2 * inch, 2.3 * inch])
-    t2.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('BOTTOMPADDING', (0,0), (-1,-1), 0), ('TOPPADDING', (0,0), (-1,-1), 0)]))
+    t2.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('BOTTOMPADDING', (0, 0), (-1, -1), 0), ('TOPPADDING', (0, 0), (-1, -1), 0)]))
     story.append(t2)
-    story.append(Paragraph("Python, FastAPI, MySQL, JWT, Jinja2", item_subtitle))
-    story.append(Paragraph("&bull; Built a secure voting platform with JWT authentication, RBAC, and CSRF protection for Admin and Student roles.", bullet_style))
-    story.append(Paragraph("&bull; Developed 10+ backend modules (election management, vote verification, result publication, one-vote-per-user enforcement) on a normalized MySQL schema with 6+ relational tables, secure file uploads, and audit verification.", bullet_style))
+    story.append(Paragraph("&bull; Designed a LangGraph state machine that routes model responses to tools and back to the assistant; added SQLite checkpointing keyed by thread ID to preserve conversation state across API requests. Connected heterogeneous tools to the model&mdash;a validated arithmetic function, DuckDuckGo search, and a PDF retrieval pipeline&mdash;using LangChain tool schemas and LangGraph&rsquo;s ToolNode for dispatch and execution.", bullet_style))
+    story.append(Paragraph("&bull; Implemented end-to-end streamed chat across FastAPI and Streamlit: the backend emits model chunks, while the UI consumes them incrementally and loads saved thread history through a separate API endpoint.", bullet_style))
     story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#e2e8f0'), spaceBefore=4, spaceAfter=4))
 
     # Experience
@@ -197,32 +198,31 @@ def generate_pdf(output_path: str):
         [Paragraph("Freelance Web Developer", item_title_left),
          Paragraph("2026 &ndash; Present", item_title_right)]
     ], colWidths=[5.2 * inch, 2.3 * inch])
-    te1.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('BOTTOMPADDING', (0,0), (-1,-1), 0), ('TOPPADDING', (0,0), (-1,-1), 0)]))
+    te1.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('BOTTOMPADDING', (0, 0), (-1, -1), 0), ('TOPPADDING', (0, 0), (-1, -1), 0)]))
     story.append(te1)
-    story.append(Paragraph("&bull; Build AI-integrated websites and online booking systems for local businesses using Python backends, REST APIs, and modern web technologies.", bullet_style))
-    story.append(Paragraph("&bull; Handle requirements gathering, development, deployment, and client communication end to end.", bullet_style))
+    story.append(Paragraph("&bull; Built AI-enabled booking and business websites using Python/FastAPI backends, REST APIs, and LLM-powered features such as automated customer inquiries and service recommendations; managed requirements, deployment, and client communication end to end.", bullet_style))
     story.append(Spacer(1, 2))
 
     # Exp 2
     te2 = Table([
-        [Paragraph("AI Azure Virtual Intern, Microsoft", item_title_left),
+        [Paragraph("Azure Intern, Microsoft", item_title_left),
          Paragraph("May 2025 &ndash; June 2025", item_title_right)]
     ], colWidths=[5.2 * inch, 2.3 * inch])
-    te2.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('BOTTOMPADDING', (0,0), (-1,-1), 0), ('TOPPADDING', (0,0), (-1,-1), 0)]))
+    te2.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('BOTTOMPADDING', (0, 0), (-1, -1), 0), ('TOPPADDING', (0, 0), (-1, -1), 0)]))
     story.append(te2)
-    story.append(Paragraph("&bull; Integrated Random Forest and XGBoost models into a FastAPI backend, exposing secure REST APIs for real-time insurance premium prediction.", bullet_style))
-    story.append(Paragraph("&bull; Validated model performance with ML metrics and added Pydantic validation and exception handling, improving prediction reliability and API efficiency.", bullet_style))
+    story.append(Paragraph("&bull; Built a reproducible scikit-learn pipeline for insurance premium prediction, including feature engineering, categorical encoding, and a fixed train/test split. Persisted the fitted pipeline and evaluation metadata to ensure consistent preprocessing between model training and inference.", bullet_style))
+    story.append(Paragraph("&bull; Served Random Forest and XGBoost models through a FastAPI REST API with Pydantic validation, prediction checks.", bullet_style))
     story.append(Spacer(1, 2))
 
     # Exp 3
     te3 = Table([
-        [Paragraph("NextGen Intern, EY (Spendly &ndash; Personal Expense Tracker)", item_title_left),
+        [Paragraph("NextGen Intern, EY", item_title_left),
          Paragraph("Feb 2025 &ndash; March 2025", item_title_right)]
     ], colWidths=[5.2 * inch, 2.3 * inch])
-    te3.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('BOTTOMPADDING', (0,0), (-1,-1), 0), ('TOPPADDING', (0,0), (-1,-1), 0)]))
+    te3.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('BOTTOMPADDING', (0, 0), (-1, -1), 0), ('TOPPADDING', (0, 0), (-1, -1), 0)]))
     story.append(te3)
-    story.append(Paragraph("&bull; Developed a Flask application (HTML/CSS/JS) with REST API integration, CRUD operations, authentication, and session handling using clean application architecture.", bullet_style))
-    story.append(Paragraph("&bull; Managed relational data with SQLite and SQLAlchemy in a database-driven application.", bullet_style))
+    story.append(Paragraph("&bull; Developed secure expense CRUD workflows with per-user ownership checks, input validation, password hashing.", bullet_style))
+    story.append(Paragraph("&bull; Built date-filtered spending summaries and category breakdowns by separating database queries from Flask routes. Added tests for expense operations and profile date filtering using SQLite.", bullet_style))
     story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#e2e8f0'), spaceBefore=4, spaceAfter=4))
 
     # Education
@@ -231,12 +231,13 @@ def generate_pdf(output_path: str):
         [Paragraph("<b>B.Tech, Computer Engineering (AI &amp; ML)</b> &ndash; Vaagdevi College of Engineering, Warangal", body_style),
          Paragraph("2026", item_title_right)]
     ], colWidths=[6.2 * inch, 1.3 * inch])
-    tedu.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('BOTTOMPADDING', (0,0), (-1,-1), 0), ('TOPPADDING', (0,0), (-1,-1), 0)]))
+    tedu.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('BOTTOMPADDING', (0, 0), (-1, -1), 0), ('TOPPADDING', (0, 0), (-1, -1), 0)]))
     story.append(tedu)
-    story.append(Paragraph("CGPA/Percentage: 74.6% &nbsp;&bull;&nbsp; Languages: English, Hindi, Telugu", body_style))
+    story.append(Paragraph("CGPA/Percentage: 74.6%", body_style))
 
     doc.build(story)
     print(f"Successfully generated {output_path}")
+
 
 if __name__ == '__main__':
     generate_pdf("static/resume/nithin-resume.pdf")
