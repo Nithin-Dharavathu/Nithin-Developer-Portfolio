@@ -83,3 +83,24 @@ class TestHtmlRoutes:
         assert '"@type": "ProfilePage"' in text
         assert '"sameAs"' in text
         assert 'rel="me noopener noreferrer"' in text
+
+    async def test_chat_empty_message_returns_422(self, client):
+        response = await client.post("/api/chat", json={"message": "   "})
+        assert response.status_code == 422
+
+    async def test_chat_streams_reply_bot_chunks(self, client, monkeypatch):
+        from types import SimpleNamespace
+        import main as app_main
+
+        class FakeGraph:
+            def stream(self, state, stream_mode="messages"):
+                yield SimpleNamespace(content="ignored"), {"langgraph_node": "retrival_check"}
+                yield SimpleNamespace(content="Hello "), {"langgraph_node": "reply_bot"}
+                yield SimpleNamespace(content="from Nithin AI!"), {"langgraph_node": "reply_bot"}
+
+        monkeypatch.setattr(app_main, "_get_chatbot_graph", lambda: FakeGraph())
+        response = await client.post("/api/chat", json={"message": "What are Nithin's skills?"})
+        assert response.status_code == 200
+        assert "Hello " in response.text
+        assert "from Nithin AI!" in response.text
+        assert '"done": true' in response.text

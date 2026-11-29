@@ -7,7 +7,7 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
 
-from embedding_generator import embedding_generator, embedding_retival, CONTEXT_PATH
+from chatbot.embedding_generator import embedding_generator, embedding_retival, CONTEXT_PATH
 
 from dotenv import load_dotenv
 from typing import TypedDict, Annotated, Literal
@@ -38,7 +38,8 @@ class WorkFlowState(TypedDict):
 
 ChatGPT = ChatGroq(
     model  = "openai/gpt-oss-20b",
-    temperature = 0.1
+    temperature = 0.1,
+    streaming = True,
 )
 
 sturctured_output = ChatGPT.with_structured_output(RetrivalCheck)
@@ -130,6 +131,9 @@ initial_state = {
     "retrival_document": []
 }
 
-final_state = chatbot.invoke(initial_state)
 
-print(final_state)
+for chunk, metadata in chatbot.stream(
+    initial_state,
+    stream_mode="messages"):
+    if metadata["langgraph_node"] == "reply_bot":
+        print(chunk.content, end="", flush=True)
