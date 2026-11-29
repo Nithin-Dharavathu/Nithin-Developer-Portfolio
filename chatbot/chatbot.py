@@ -38,12 +38,18 @@ class WorkFlowState(TypedDict):
 
 ChatGPT = ChatGroq(
     model  = "openai/gpt-oss-20b",
-    temperature = 0.1,
+    temperature = 0.3,
     streaming = True,
 )
 
-sturctured_output = ChatGPT.with_structured_output(RetrivalCheck)
-query_output = ChatGPT.with_structured_output(QueryList)
+router_llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    temperature=0.1,
+    disable_streaming=True
+)
+
+sturctured_output = router_llm.with_structured_output(RetrivalCheck, method="json_schema")
+query_output = router_llm.with_structured_output(QueryList, method="json_schema")
 
 
 def retrival_check(state:WorkFlowState) -> dict:
@@ -99,7 +105,12 @@ def reply_bot(state: WorkFlowState) -> dict:
     retrival_documets = state["retrival_document"]
     query = state["user_input"]
     prompt = [
-        SystemMessage(content=f"""your the senior personal data explainer of the Nithin to the HR, responsible for explain the skills, summary, my wrok experinece, internship, chlleneges etc.. realted to JObs/techincal skills/softskills. Never commit - what I never done and also dont give the haulication answer use the context of the retrival knowledge ${retrival_documets}to answer related Nithin. If you cant find it tell in a manner respectfullY I dont know like that.. and also give the detail info to the user query. If the query is unrelated to your job like exmaple what is 2+2/ write the python code/ what are elements etc.. just I dont have permission to answer - and give the suggestion to ask relate to my work or skills"""),
+        SystemMessage(content=f"""your the senior personal data explainer of the Nithin to the HR, responsible for explain the skills, summary, my wrok experinece, internship, chlleneges etc.. realted to JObs/techincal skills/softskills. Never commit - what I never done and also dont give the haulication answer use the context of the retrival knowledge ${retrival_documets}to answer related Nithin. If you cant find it tell in a manner respectfullY I dont know like that.. and also give the detail info to the user query. If the query is unrelated to your job like exmaple what is 2+2/ write the python code/ what are elements etc.. just I dont have permission to answer - and give the suggestion to ask relate to my work or skills. 
+        # Response formatting rules:
+        # - Use headings, bullet points and short paragraphs.
+        # - Do not use Markdown tables.
+        # - Do not use HTML tags or HTML entities.
+        # - Keep responses clean and readable within a chatbot interface."""),
         HumanMessage(content = f"""hr/human query $ {query}""")
     ]
     
