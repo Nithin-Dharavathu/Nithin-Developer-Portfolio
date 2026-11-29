@@ -164,6 +164,8 @@ pytest --cov=. --cov-report=term
 
 The application is deployed on Vercel using the serverless ASGI bridge in `api/index.py`.
 
+> The chatbot dependencies (`torch`, `transformers`, `sentence-transformers`) make the Python function bundle larger than the standard 500 MB limit. If your Vercel project was created before June 30, 2026, enable [Large Functions](https://vercel.com/docs/functions/limitations#large-functions-beta) by setting `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` in the project's environment variables and redeploying.
+
 Required environment variables:
 
 | Variable | Description |
@@ -173,6 +175,8 @@ Required environment variables:
 | `DB_NAME` | Database name |
 | `DB_USER` | Database username |
 | `DB_PASSWORD` | Database password |
+| `GROQ_API_KEY` | Groq API key used by the portfolio chatbot |
+| `HF_TOKEN` | Optional Hugging Face token to avoid anonymous model-download rate limits |
 | `MAX_REQUEST_SIZE` | Maximum body size in bytes (default: `1048576`) |
 
 ---
