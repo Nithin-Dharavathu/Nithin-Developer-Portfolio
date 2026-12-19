@@ -3,6 +3,7 @@ import asyncio
 import html
 import json
 import logging
+import mimetypes
 import os
 import queue
 import re
@@ -62,11 +63,12 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     yield
 
 
-app = FastAPI(title="Nithin Dharavath - Portfolio", lifespan=lifespan)
+app = FastAPI(title="Nithin Dharavathu - Portfolio", lifespan=lifespan)
 
 app.add_middleware(RequestSizeLimitMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 
+mimetypes.add_type("image/webp", ".webp")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 

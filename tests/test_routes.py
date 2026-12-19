@@ -3,7 +3,7 @@ class TestHtmlRoutes:
         response = await client.get("/")
         assert response.status_code == 200
         assert response.headers["content-type"] == "text/html; charset=utf-8"
-        assert "Nithin Dharavath" in response.text
+        assert "Nithin Dharavathu" in response.text
         assert "AI Engineer" in response.text or "Backend Developer" in response.text or "Freelancer" in response.text
         assert "Contact" in response.text
         assert "Projects" in response.text
@@ -13,7 +13,7 @@ class TestHtmlRoutes:
         assert response.status_code == 200
         assert response.headers["content-type"] == "text/html; charset=utf-8"
         assert "Skills" in response.text
-        assert "Nithin Dharavath" in response.text
+        assert "Nithin Dharavathu" in response.text
 
     async def test_privacy_page(self, client):
         response = await client.get("/privacy")
@@ -63,12 +63,13 @@ class TestHtmlRoutes:
         response = await client.get("/robots.txt")
         assert response.status_code == 200
         assert "User-agent: *" in response.text
-        assert "Sitemap:" in response.text
+        assert "https://portfolio-website-phi-three-52.vercel.app/sitemap.xml" in response.text
 
     async def test_sitemap_xml_route(self, client):
         response = await client.get("/sitemap.xml")
         assert response.status_code == 200
         assert "urlset" in response.text
+        assert "https://portfolio-website-phi-three-52.vercel.app/" in response.text
 
     async def test_seo_search_optimization_and_profiles(self, client):
         response = await client.get("/")
@@ -76,8 +77,12 @@ class TestHtmlRoutes:
         text = response.text
         assert 'name="keywords"' in text
         assert 'name="author"' in text
+        assert "Dharavathu Nithin" in text
+        assert '"givenName": "Nithin"' in text
+        assert '"familyName": "Dharavathu"' in text
+        assert 'rel="canonical" href="https://portfolio-website-phi-three-52.vercel.app/"' in text
         assert "https://www.linkedin.com/in/nithin-dharavathu/" in text
-        assert "https://github.com/Nithin-dharavath" in text
+        assert "https://github.com/Nithin-Dharavathu" in text
         assert "application/ld+json" in text
         assert '"@type": "Person"' in text
         assert '"@type": "ProfilePage"' in text

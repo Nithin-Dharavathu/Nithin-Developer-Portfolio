@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-nithin.vercel.app/sitemap.xml
+Sitemap: https://portfolio-website-phi-three-52.vercel.app/sitemap.xml
 
 # Disallow access to API endpoints
 Disallow: /api/

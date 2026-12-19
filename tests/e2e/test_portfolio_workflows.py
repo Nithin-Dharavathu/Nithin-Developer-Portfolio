@@ -3,7 +3,7 @@ class TestPortfolioBrowsing:
         resp = await client.get("/")
         assert resp.status_code == 200
         text = resp.text
-        assert "Nithin Dharavath" in text
+        assert "Nithin Dharavathu" in text
         assert "AI Engineer" in text or "Backend Developer" in text or "Freelancer" in text
         assert "Contact" in text
 

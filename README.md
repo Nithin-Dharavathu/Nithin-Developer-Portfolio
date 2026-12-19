@@ -1,9 +1,9 @@
-# Nithin Dharavath — AI Engineer Portfolio
+# Nithin Dharavathu — AI Engineer Portfolio
 
 A production-ready portfolio website engineered with FastAPI, featuring an interactive 3D Three.js canvas, responsive design, contact pipeline, comprehensive test suite, and advanced Search Engine Optimization (SEO) linking to GitHub and LinkedIn.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nithin_Dharavath-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/nithin-dharavathu/)
-[![GitHub](https://img.shields.io/badge/GitHub-Nithin--dharavath-181717?style=flat&logo=github)](https://github.com/Nithin-dharavath)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nithin_Dharavathu-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/nithin-dharavathu/)
+[![GitHub](https://img.shields.io/badge/GitHub-Nithin--Dharavathu-181717?style=flat&logo=github)](https://github.com/Nithin-Dharavathu)
 [![Email](https://img.shields.io/badge/Email-Contact_Nithin-EA4335?style=flat&logo=gmail)](mailto:nithindharavath01@gmail.com)
 [![Tests](https://img.shields.io/badge/Tests-122%20passing-success)](tests/)
 
@@ -24,11 +24,11 @@ A production-ready portfolio website engineered with FastAPI, featuring an inter
 
 ## SEO & Search Visibility Optimization
 
-The application is specifically engineered for search engines (Google, Bing, DuckDuckGo) to discover, index, and associate searches for **Nithin Dharavath**, **Nithin Dharavathu**, and queries like `Nithin Dharavath LinkedIn` or `Nithin Dharavath GitHub` directly with this portfolio:
+The application is specifically engineered for search engines (Google, Bing, DuckDuckGo) to discover, index, and associate searches for **Nithin Dharavathu**, **Dharavathu Nithin**, and queries like `Nithin Dharavathu LinkedIn` or `Nithin Dharavathu GitHub` directly with this portfolio:
 
 1. **Schema.org JSON-LD `@graph`**:
-   - `Person` schema with `sameAs` referencing official GitHub (`https://github.com/Nithin-dharavath`) and LinkedIn (`https://www.linkedin.com/in/nithin-dharavathu/`) profiles.
-   - Alternate name variations (`Nithin Dharavathu`, `Nithin-dharavath`).
+   - `Person` schema with `sameAs` referencing official GitHub (`https://github.com/Nithin-Dharavathu`) and LinkedIn (`https://www.linkedin.com/in/nithin-dharavathu/`) profiles.
+   - Alternate name variations (`Dharavathu Nithin`, `Nithin-Dharavathu`).
    - `ProfilePage` structured data indicating the page's primary entity as recommended by Google Search Central.
    - `WebSite` structured data with author/publisher entity bindings.
 
@@ -94,7 +94,7 @@ The application is specifically engineered for search engines (Google, Bing, Duc
 
 ```bash
 # Clone the repository
-git clone https://github.com/Nithin-dharavath/portfolio-website.git
+git clone https://github.com/Nithin-Dharavathu/portfolio-website.git
 cd portfolio-website
 
 # Create and activate virtual environment (Windows)
@@ -194,4 +194,4 @@ Required environment variables:
 
 ## License
 
-MIT &copy; 2026 [Nithin Dharavath](https://github.com/Nithin-dharavath)
+MIT &copy; 2026 [Nithin Dharavathu](https://github.com/Nithin-Dharavathu)
