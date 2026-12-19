@@ -352,38 +352,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -------------------------------------------------------------
-    // Hero Video Playback & Fallback Handling
-    // -------------------------------------------------------------
-    const heroVideo = document.querySelector('.hero-cyber-video');
-    const heroFallback = document.querySelector('.hero-video-fallback');
-
-    if (heroVideo) {
-        heroVideo.muted = true;
-
-        heroVideo.addEventListener('error', () => {
-            if (heroFallback) {
-                heroFallback.style.display = 'block';
-                heroVideo.style.display = 'none';
-            }
-        });
-
-        const tryPlay = () => {
-            const playPromise = heroVideo.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    // Autoplay paused by browser policy; poster image remains visible
-                });
-            }
-        };
-
-        if (heroVideo.readyState >= 2) {
-            tryPlay();
-        } else {
-            heroVideo.addEventListener('canplay', tryPlay, { once: true });
-        }
-    }
-
-    // -------------------------------------------------------------
     // Featured Projects Category Filtering & Carousel Navigation
     // -------------------------------------------------------------
     const projectFilterChips = document.querySelectorAll('.project-filter-chip');

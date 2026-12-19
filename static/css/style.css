@@ -522,23 +522,20 @@ body.home-page.scrolled-past-hero .floating-dock {
     transform: translateX(0);
 }
 
-/* Full-Bleed Edge-to-Edge Hero Background Video Layer */
-.hero-cyber-video,
-.hero-video-fallback {
+/* Hero Background Portrait Image Layer */
+.hero-portrait-img {
     position: absolute;
-    top: 55px;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    z-index: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: calc(100% - 82px);
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;
+    z-index: 1;
     pointer-events: none;
     user-select: none;
-}
-
-.hero-video-fallback {
-    display: none;
 }
 
 /* Architectural Watermark Typography behind Character & Bottom Bar */
@@ -553,7 +550,7 @@ body.home-page.scrolled-past-hero .floating-dock {
     letter-spacing: 0.18em;
     color: rgba(0, 0, 0, 0.035);
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
     user-select: none;
     white-space: nowrap;
     line-height: 1;
@@ -3195,6 +3192,10 @@ body.home-page .main-nav .container {
     .hero-project-card {
         max-width: 330px;
     }
+    .hero-portrait-img {
+        height: min(calc(100% - 140px), 68vw);
+        left: 60%;
+    }
     .hero-tech-container {
         align-items: flex-end;
     }
@@ -3366,15 +3367,14 @@ body.home-page .main-nav .container {
         justify-content: center;
     }
 
-    .hero-cyber-video,
-    .hero-video-fallback {
-        position: absolute;
-        top: 55px;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
+    .hero-portrait-img {
+        left: 50%;
+        width: min(100%, 440px);
+        height: auto;
+        max-height: 60vh;
+        object-fit: contain;
+        object-position: center bottom;
+        opacity: 0.22;
     }
 
     .hero-right-column {
@@ -3677,13 +3677,5 @@ body.home-page .main-nav .container {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
-    }
-
-    .hero-cyber-video {
-        display: none !important;
-    }
-
-    .hero-video-fallback {
-        display: block !important;
     }
 }

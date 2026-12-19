@@ -1,5 +1,5 @@
 /**
- * Nithin Dharavath - Kinetic 3D Studio Sculpture & Depth Engine
+ * Nithin Dharavathu - Kinetic 3D Studio Sculpture & Depth Engine
  * Powered by Three.js (r128)
  * 
  * Aesthetic: Dark luxury studio, generative 3D animated kinetic dot cloud / neural field

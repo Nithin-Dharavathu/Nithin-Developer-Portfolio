@@ -128,7 +128,7 @@ def generate_pdf(output_path: str):
         "Hyderabad, India &bull; +91 6304801278 &bull; "
         "<a href='mailto:nithindharavath01@gmail.com' color='#0284c7'>nithindharavath01@gmail.com</a> &bull; "
         "<a href='https://www.linkedin.com/in/nithin-dharavathu' color='#0284c7'>LinkedIn</a> &bull; "
-        "<a href='https://github.com/Nithin-dharavath' color='#0284c7'>GitHub</a> &bull; "
+        "<a href='https://github.com/Nithin-Dharavathu' color='#0284c7'>GitHub</a> &bull; "
         "<a href='https://portfolio-website-phi-three-52.vercel.app' color='#0284c7'>Portfolio</a>"
     )
     story.append(Paragraph(contact_line, contact_style))
